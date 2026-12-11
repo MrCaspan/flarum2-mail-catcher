@@ -5,7 +5,7 @@ mrcaspan-flarum2-mail-catcher:
     mode_catch: Catch
     mode_log: Log
     days: "{count, plural, one {# day} other {# days}}"
-    help_off: Email is being delivered as normal and nothing is being logged here.
+    help_off: Email is being delivered as normal, nothing is being logged here.
     help_catch: No email is currently being delivered, but it is being captured here.
     help_log: Email is still being delivered as normal, and a copy is logged here.
     window_label: Rolling window
