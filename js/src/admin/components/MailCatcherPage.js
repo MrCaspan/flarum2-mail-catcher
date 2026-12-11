@@ -2,6 +2,7 @@ import app from 'flarum/admin/app';
 import ExtensionPage from 'flarum/admin/components/ExtensionPage';
 import Button from 'flarum/common/components/Button';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
+import Select from 'flarum/common/components/Select';
 import classList from 'flarum/common/utils/classList';
 import extractText from 'flarum/common/utils/extractText';
 import darkEmail from '../utils/darkEmail';
@@ -108,27 +109,46 @@ export default class MailCatcherPage extends ExtensionPage {
     this.mode = mode;
   }
 
-  // Catch, Log and Forward each ask first in a modal; Log's modal also picks the rolling window.
-  setMode(mode, confirmed = false, days = 0, to = '') {
+  // Global rolling window: saving it also deletes anything older, so reload the list.
+  setWindow(days) {
+    this.savingMode = true;
+
+    app
+      .request({ method: 'POST', url: api('window'), body: { days: parseInt(days, 10) } })
+      .then(
+        (res) => {
+          this.applyMode(res);
+          this.savingMode = false;
+          this.load();
+        },
+        () => {
+          this.savingMode = false;
+          m.redraw();
+        }
+      );
+  }
+
+  // Catch, Log and Forward each ask first in a modal.
+  setMode(mode, confirmed = false, to = '') {
     if (mode === 'catch' && this.mode.mode !== 'catch' && !confirmed) {
       app.modal.show(CatchModeModal, { onconfirm: () => this.setMode('catch', true) });
       return;
     }
 
     if (mode === 'log' && !confirmed) {
-      app.modal.show(LogModeModal, { maxWindow: this.mode.maxWindow, onconfirm: (d) => this.setMode('log', true, d) });
+      app.modal.show(LogModeModal, { window: this.mode.window, onconfirm: () => this.setMode('log', true) });
       return;
     }
 
     if (mode === 'forward' && !confirmed) {
-      app.modal.show(ForwardModeModal, { forwardTo: this.mode.forwardTo, onconfirm: (a) => this.setMode('forward', true, 0, a) });
+      app.modal.show(ForwardModeModal, { forwardTo: this.mode.forwardTo, onconfirm: (a) => this.setMode('forward', true, a) });
       return;
     }
 
     this.savingMode = true;
 
     app
-      .request({ method: 'POST', url: api('mode'), body: { mode, days, to } })
+      .request({ method: 'POST', url: api('mode'), body: { mode, to } })
       .then(
         (res) => {
           this.applyMode(res);
@@ -217,6 +237,9 @@ export default class MailCatcherPage extends ExtensionPage {
 
     const current = this.mode.mode;
 
+    const windowOptions = {};
+    for (let d = 1; d <= this.mode.maxWindow; d++) windowOptions[d] = t('days', { count: d });
+
     const modeButton = (mode, icon) => (
       <Button
         className={classList('Button', { 'Button--primary': current === mode })}
@@ -241,6 +264,18 @@ export default class MailCatcherPage extends ExtensionPage {
         </div>
         <p className="helpText MailCatcher-modeHelp">
           {t('help_' + current, { window: this.mode.window, email: this.mode.forwardTo })}
+        </p>
+        <div className="MailCatcher-modeRow">
+          <span className="MailCatcher-modeLabel">{t('window_label')}</span>
+          <Select
+            options={windowOptions}
+            value={String(this.mode.window)}
+            disabled={this.savingMode}
+            onchange={(value) => this.setWindow(value)}
+          />
+        </div>
+        <p className="helpText MailCatcher-modeHelp">
+          {t('window_help')} <b>{t('window_warning')}</b>
         </p>
       </div>
     );

@@ -18,7 +18,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * POST /api/mail-catcher/mode  {"mode": "off"|"catch"|"log"|"forward", "days": 1-30 (rolling log window), "to": "for forward"}
+ * POST /api/mail-catcher/mode  {"mode": "off"|"catch"|"log"|"forward", "to": "for forward"}
  */
 class ModeController implements RequestHandlerInterface
 {
@@ -33,22 +33,17 @@ class ModeController implements RequestHandlerInterface
 
         $body = (array) $request->getParsedBody();
         $mode = Arr::get($body, 'mode');
-        $days = (int) Arr::get($body, 'days', 1);
         $to = trim((string) Arr::get($body, 'to', ''));
 
         if (! in_array($mode, [CaptureMode::OFF, CaptureMode::CATCH, CaptureMode::LOG, CaptureMode::FORWARD], true)) {
             throw new ValidationException(['mode' => 'Unknown mode.']);
         }
 
-        if ($mode === CaptureMode::LOG && ($days < 1 || $days > CaptureMode::MAX_WINDOW)) {
-            throw new ValidationException(['days' => 'The log window must be between 1 and '.CaptureMode::MAX_WINDOW.' days.']);
-        }
-
         if ($mode === CaptureMode::FORWARD && ! filter_var($to, FILTER_VALIDATE_EMAIL)) {
             throw new ValidationException(['to' => 'Enter a valid email address to forward to.']);
         }
 
-        $this->mode->set($mode, $days, $to ?: null);
+        $this->mode->set($mode, $to ?: null);
 
         return new JsonResponse($this->mode->toArray());
     }

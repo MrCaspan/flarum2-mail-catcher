@@ -12,7 +12,7 @@ Pick the mode at the top of *Admin → Mail Catcher*. Catch, Log and Forward eac
 | ---- | ------------ | ---------- |
 | **Off** | Email is delivered normally. Nothing is saved. | Normal running |
 | **Catch** | Every email is saved here and **nothing is sent**. Stays on until you switch it off. | Test, staging and development sites |
-| **Log** | Every email is delivered with your real mail driver **and** a copy is saved with its delivery result. **Rolling log:** you pick a window of 1–30 days and anything older is deleted automatically. Stays on until you switch it off. | Diagnosing email problems on a live forum |
+| **Log** | Every email is delivered with your real mail driver **and** a copy is saved with its delivery result. Stays on until you switch it off. | Diagnosing email problems on a live forum |
 | **Forward** | Every email is redirected to **one address you choose** instead of its recipients. Nothing is saved. Stays on until you switch it off. | Seeing real emails in your own inbox on a test site |
 
 Your mail driver and SMTP settings are never changed by any mode.
@@ -35,12 +35,12 @@ Log records, for each email:
 
 Saving the copy never stops an email from going out: if the log can't be written, the email is still sent.
 
-While Log is on, emails older than the window are deleted automatically, each time a new email is logged and each time the admin page loads. No cron job is needed.
+### Rolling window
+
+One global setting under the mode buttons, **Keep emails for** (1–30 days, default 7), applies to everything Mail Catcher stores, in every mode. Emails older than the window are deleted automatically: when a new email is stored, when the admin page loads and when you change the window. No cron job is needed.
 
 > [!WARNING]
-> The rolling log deletes **every** email in Mail Catcher older than the window, **caught emails included**. Release any caught emails you want to keep before you turn Log on.
-
-When Log is off, emails are kept until you delete them.
+> The rolling window deletes **every** stored email older than it, **caught emails included**, even ones that have not been released.
 
 ## Features
 
@@ -70,7 +70,7 @@ php flarum cache:clear
 Then:
 
 1. Go to *Admin → Extensions → Mail Catcher* and enable it.
-2. Open *Admin → Mail Catcher* and pick a mode: **Catch** or **Forward** on a test site, or **Log** (with a rolling window of days to keep) on a live one.
+2. Open *Admin → Mail Catcher* and pick a mode: **Catch** or **Forward** on a test site, or **Log** on a live one, and set **Keep emails for**.
 3. Do something that sends an email (or use *Send test email* in *Admin → Email*), then refresh the Mail Catcher page to read it.
 
 ## Updating
@@ -93,7 +93,7 @@ A service provider wraps the Symfony Mailer transport that your mail driver buil
 
 - **Off:** hands the email straight to the real transport.
 - **Catch:** saves it and returns without sending.
-- **Log:** deletes stored emails older than the window, sends it with the real transport, then saves it with the result. A failure is saved and then passed on to Flarum unchanged.
+- **Log:** sends it with the real transport, then saves it with the result. A failure is saved and then passed on to Flarum unchanged.
 - **Forward:** sends it with the real transport to the forward address only (the SMTP envelope recipient is replaced; the message itself is unchanged).
 
 Emails go into the `mail_catcher_messages` table: from, to, subject, HTML body, text body, raw message, status, transport, message ID, error, server conversation, time taken and date (UTC). The admin page uses a small admin-only API:
@@ -105,9 +105,10 @@ Emails go into the `mail_catcher_messages` table: from, to, subject, HTML body, 
 | `DELETE` | `/api/mail-catcher/{id}` | Delete one                                     |
 | `DELETE` | `/api/mail-catcher`      | Delete all                                     |
 | `POST`   | `/api/mail-catcher/{id}/release` | Send a caught email: `{"to": "optional other address"}` |
-| `POST`   | `/api/mail-catcher/mode` | Set the mode: `{"mode": "off"/"catch"/"log"/"forward", "days": 1-30 (Log's rolling window), "to": "forward address"}` |
+| `POST`   | `/api/mail-catcher/mode` | Set the mode: `{"mode": "off"/"catch"/"log"/"forward", "to": "forward address"}` |
+| `POST`   | `/api/mail-catcher/window` | Set the rolling window and delete anything older: `{"days": 1-30}` |
 
-Emails are kept until you delete them, except that Log mode deletes anything older than its window.
+Emails are deleted when they are older than the rolling window, or when you delete them.
 
 ## Development
 

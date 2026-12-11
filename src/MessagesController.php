@@ -74,11 +74,8 @@ class MessagesController implements RequestHandlerInterface
             ]);
         }
 
-        // Rolling log: drop anything older than the window before listing.
-        $state = $this->mode->current();
-        if ($state['mode'] === CaptureMode::LOG) {
-            $this->store->prune($state['window']);
-        }
+        // Global rolling window: drop anything older than it before listing.
+        $this->store->prune($this->mode->current()['window']);
 
         $rows = $table()
             ->select('id', 'to_address', 'subject', 'status', 'created_at')

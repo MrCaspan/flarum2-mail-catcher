@@ -25,6 +25,7 @@ return [
     // Admin-only API used by the extension's admin page.
     (new Extend\Routes('api'))
         ->post('/mail-catcher/mode', 'mail-catcher.mode', ModeController::class)
+        ->post('/mail-catcher/window', 'mail-catcher.window', WindowController::class)
         ->post('/mail-catcher/{id:[0-9]+}/release', 'mail-catcher.release', ReleaseController::class)
         ->get('/mail-catcher', 'mail-catcher.index', MessagesController::class)
         ->get('/mail-catcher/{id:[0-9]+}', 'mail-catcher.show', MessagesController::class)

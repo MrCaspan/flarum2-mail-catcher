@@ -51,6 +51,8 @@ class LoggingTransport implements TransportInterface
         }
 
         if ($mode === CaptureMode::CATCH) {
+            $this->safePrune($state['window']);
+
             $sent = new SentMessage($message, $envelope ?? Envelope::create($message));
 
             $this->store->record($message, $sent->getEnvelope(), $sent->toString(), [
@@ -99,7 +101,7 @@ class LoggingTransport implements TransportInterface
         } catch (\Throwable $e) {
             $this->logger->error('[mail-catcher] Could not read the capture mode: '.$e->getMessage());
 
-            return ['mode' => CaptureMode::OFF, 'window' => null, 'forwardTo' => null];
+            return ['mode' => CaptureMode::OFF, 'window' => CaptureMode::DEFAULT_WINDOW, 'forwardTo' => null];
         }
     }
 

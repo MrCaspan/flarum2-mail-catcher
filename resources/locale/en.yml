@@ -7,20 +7,21 @@ mrcaspan-flarum2-mail-catcher:
     days: "{count, plural, one {# day} other {# days}}"
     help_off: Email is being delivered as normal and nothing is being logged here.
     help_catch: No email is currently being delivered, but it is being captured here.
-    help_log: "Email is still being delivered as normal, and a copy is logged here. Rolling log: only the last {window, plural, one {# day} other {# days}} are kept."
+    help_log: Email is still being delivered as normal, and a copy is logged here.
+    window_label: Keep emails for
+    window_help: Rolling window for everything Mail Catcher stores. Anything older is deleted automatically.
+    window_warning: THIS INCLUDES CAUGHT EMAILS THAT HAVE NOT BEEN RELEASED.
     mode_forward: Forward
     help_forward: "All email is being redirected to {email}. The original recipients are not receiving it, and nothing is being logged here."
     forward_modal_title: Turn on Forward mode?
-    forward_modal_text: If you enable Forward mode, every email sent by the system will be redirected to the address below instead of its original recipient. Nothing is logged here.
+    forward_modal_text: If you enable Forward mode, all email sent by your forum will be redirected to the address below instead of its original recipient. Nothing is logged here.
     forward_modal_settings: Your mail driver and SMTP settings are not changed. You can switch this off at any time to allow email to flow as normal again.
     forward_modal_warning: PLEASE NOTE NO MEMBER WILL RECEIVE ANY EMAIL FROM THIS FORUM WHILE THIS IS ON.
     forward_modal_to_label: Forward all email to
     forward_modal_confirm: Turn on Forward
     log_modal_title: Turn on Log mode?
     log_modal_text: All email will still be delivered to its original address and a copy will be logged here.
-    log_modal_space: This is a rolling log. Pick how many days to keep below. Anything older is deleted automatically, so a bigger window uses more space in the database.
-    log_modal_warning: PLEASE NOTE THE ROLLING LOG DELETES EVERY EMAIL IN MAIL CATCHER OLDER THAN THE WINDOW, INCLUDING CAUGHT EMAILS.
-    log_modal_days_label: Keep the last
+    log_modal_space: "This is a rolling log. Only the last {window, plural, one {# day} other {# days}} are kept (change the window on the Mail Catcher page). Anything older is deleted automatically."
     log_modal_confirm: Turn on Log
     catch_modal_title: Turn on Catch mode?
     catch_modal_text: If you enable this feature, Mail Catcher will intercept all email sent by the system and log it here.

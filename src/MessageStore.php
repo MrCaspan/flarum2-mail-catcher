@@ -83,7 +83,7 @@ class MessageStore
     }
 
     /**
-     * Rolling log: delete every stored email (any status, caught included)
+     * Global rolling window: delete every stored email (any status, caught included)
      * older than $days days.
      */
     public function prune(int $days): int
