@@ -270,7 +270,11 @@ export default class MailCatcherPage extends ExtensionPage {
           <div className="MailCatcher-modeRow">
             <span className="MailCatcher-modeLabel">
               {t('window_label')}{' '}
-              <Tooltip text={extractText(t('window_help')) + ' ' + extractText(t('window_warning'))} position="bottom">
+              <Tooltip
+                html
+                text={'<span class="MailCatcher-tip">' + extractText(t('window_help')) + ' <b>' + extractText(t('window_warning')) + '</b></span>'}
+                position="bottom"
+              >
                 <i className="fas fa-info-circle MailCatcher-info" aria-label={extractText(t('window_help'))} />
               </Tooltip>
             </span>

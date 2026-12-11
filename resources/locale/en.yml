@@ -9,7 +9,7 @@ mrcaspan-flarum2-mail-catcher:
     help_catch: No email is currently being delivered, but it is being captured here.
     help_log: Email is still being delivered as normal, and a copy is logged here.
     window_label: Rolling window
-    window_help: Applies to everything Mail Catcher stores. Anything older is deleted automatically.
+    window_help: Anything older is deleted automatically.
     window_warning: THIS INCLUDES CAUGHT EMAILS THAT HAVE NOT BEEN RELEASED.
     mode_forward: Forward
     help_forward: "All email is being redirected to {email}. The original recipients are not receiving it, and nothing is being logged here."
