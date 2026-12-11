@@ -37,7 +37,7 @@ Saving the copy never stops an email from going out: if the log can't be written
 
 ### Rolling window
 
-One global setting under the mode buttons, **Keep emails for** (1–30 days, default 7), applies to everything Mail Catcher stores, in every mode. Emails older than the window are deleted automatically: when a new email is stored, when the admin page loads and when you change the window. No cron job is needed.
+One global setting under the mode buttons, **Rolling window** (1–30 days, default 7; hover the ⓘ beside it for a reminder), applies to everything Mail Catcher stores, in every mode. Emails older than the window are deleted automatically: when a new email is stored, when the admin page loads and when you change the window. No cron job is needed.
 
 > [!WARNING]
 > The rolling window deletes **every** stored email older than it, **caught emails included**, even ones that have not been released.
@@ -70,7 +70,7 @@ php flarum cache:clear
 Then:
 
 1. Go to *Admin → Extensions → Mail Catcher* and enable it.
-2. Open *Admin → Mail Catcher* and pick a mode: **Catch** or **Forward** on a test site, or **Log** on a live one, and set **Keep emails for**.
+2. Open *Admin → Mail Catcher* and pick a mode: **Catch** or **Forward** on a test site, or **Log** on a live one, and set the **Rolling window**.
 3. Do something that sends an email (or use *Send test email* in *Admin → Email*), then refresh the Mail Catcher page to read it.
 
 ## Updating

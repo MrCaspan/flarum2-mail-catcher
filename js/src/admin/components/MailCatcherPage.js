@@ -3,6 +3,7 @@ import ExtensionPage from 'flarum/admin/components/ExtensionPage';
 import Button from 'flarum/common/components/Button';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
 import Select from 'flarum/common/components/Select';
+import Tooltip from 'flarum/common/components/Tooltip';
 import classList from 'flarum/common/utils/classList';
 import extractText from 'flarum/common/utils/extractText';
 import darkEmail from '../utils/darkEmail';
@@ -267,7 +268,12 @@ export default class MailCatcherPage extends ExtensionPage {
         </p>
         <div className="MailCatcher-window">
           <div className="MailCatcher-modeRow">
-            <span className="MailCatcher-modeLabel">{t('window_label')}</span>
+            <span className="MailCatcher-modeLabel">
+              {t('window_label')}{' '}
+              <Tooltip text={extractText(t('window_help')) + ' ' + extractText(t('window_warning'))} position="bottom">
+                <i className="fas fa-info-circle MailCatcher-info" aria-label={extractText(t('window_help'))} />
+              </Tooltip>
+            </span>
             <Select
               options={windowOptions}
               value={String(this.mode.window)}
@@ -275,9 +281,6 @@ export default class MailCatcherPage extends ExtensionPage {
               onchange={(value) => this.setWindow(value)}
             />
           </div>
-          <p className="helpText MailCatcher-modeHelp">
-            {t('window_help')} <b>{t('window_warning')}</b>
-          </p>
         </div>
       </div>
     );
