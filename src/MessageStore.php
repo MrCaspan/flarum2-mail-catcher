@@ -83,6 +83,17 @@ class MessageStore
     }
 
     /**
+     * Rolling log: delete every stored email (any status, caught included)
+     * older than $days days.
+     */
+    public function prune(int $days): int
+    {
+        return $this->db->table(self::TABLE)
+            ->where('created_at', '<', Carbon::now('UTC')->subDays($days))
+            ->delete();
+    }
+
+    /**
      * The message id of a sent email, or null. SentMessage::getMessageId() throws
      * when no id was set (e.g. a raw, re-sent message the server gave no id for).
      */

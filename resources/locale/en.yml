@@ -7,7 +7,7 @@ mrcaspan-flarum2-mail-catcher:
     days: "{count, plural, one {# day} other {# days}}"
     help_off: Email is being delivered as normal and nothing is being logged here.
     help_catch: No email is currently being delivered, but it is being captured here.
-    help_log: "Email is still being delivered as normal, but each email will be logged here. Logging will run until {date}."
+    help_log: "Email is still being delivered as normal, and a copy is logged here. Rolling log: only the last {window, plural, one {# day} other {# days}} are kept."
     mode_forward: Forward
     help_forward: "All email is being redirected to {email}. The original recipients are not receiving it, and nothing is being logged here."
     forward_modal_title: Turn on Forward mode?
@@ -17,9 +17,10 @@ mrcaspan-flarum2-mail-catcher:
     forward_modal_to_label: Forward all email to
     forward_modal_confirm: Turn on Forward
     log_modal_title: Turn on Log mode?
-    log_modal_text: If you enable Log mode on Mail Catcher, all email will still be delivered to its preferred destination, but a copy will be logged here.
-    log_modal_space: Leaving this on for a long time can use a lot of space in the database, so we suggest you only turn it on for a short period.
-    log_modal_days_label: Run for
+    log_modal_text: All email will still be delivered to its original address and a copy will be logged here.
+    log_modal_space: This is a rolling log. Pick how many days to keep below. Anything older is deleted automatically, so a bigger window uses more space in the database.
+    log_modal_warning: PLEASE NOTE THE ROLLING LOG DELETES EVERY EMAIL IN MAIL CATCHER OLDER THAN THE WINDOW, INCLUDING CAUGHT EMAILS.
+    log_modal_days_label: Keep the last
     log_modal_confirm: Turn on Log
     catch_modal_title: Turn on Catch mode?
     catch_modal_text: If you enable this feature, Mail Catcher will intercept all email sent by the system and log it here.

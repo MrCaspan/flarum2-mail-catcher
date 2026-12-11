@@ -39,7 +39,7 @@ export default class MailCatcherPage extends ExtensionPage {
     this.messages = null;
     this.total = 0;
     this.stats = { sent: 0, failed: 0, caught: 0 };
-    // { mode: 'off'|'catch'|'log', until: ISO|null, maxDays: 7 }
+    // { mode: 'off'|'catch'|'log'|'forward', window: days|null, maxWindow: 30, forwardTo }
     this.mode = null;
     this.savingMode = false;
     this.loadingList = false;
@@ -108,7 +108,7 @@ export default class MailCatcherPage extends ExtensionPage {
     this.mode = mode;
   }
 
-  // Catch and Log each ask first in a modal; Log's modal also picks the number of days.
+  // Catch, Log and Forward each ask first in a modal; Log's modal also picks the rolling window.
   setMode(mode, confirmed = false, days = 0, to = '') {
     if (mode === 'catch' && this.mode.mode !== 'catch' && !confirmed) {
       app.modal.show(CatchModeModal, { onconfirm: () => this.setMode('catch', true) });
@@ -116,7 +116,7 @@ export default class MailCatcherPage extends ExtensionPage {
     }
 
     if (mode === 'log' && !confirmed) {
-      app.modal.show(LogModeModal, { maxDays: this.mode.maxDays, onconfirm: (d) => this.setMode('log', true, d) });
+      app.modal.show(LogModeModal, { maxWindow: this.mode.maxWindow, onconfirm: (d) => this.setMode('log', true, d) });
       return;
     }
 
@@ -240,7 +240,7 @@ export default class MailCatcherPage extends ExtensionPage {
           </div>
         </div>
         <p className="helpText MailCatcher-modeHelp">
-          {t('help_' + current, { date: formatDate(this.mode.until), email: this.mode.forwardTo })}
+          {t('help_' + current, { window: this.mode.window, email: this.mode.forwardTo })}
         </p>
       </div>
     );

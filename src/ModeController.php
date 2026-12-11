@@ -18,7 +18,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * POST /api/mail-catcher/mode  {"mode": "off"|"catch"|"log"|"forward", "days": 1-7, "to": "for forward"}
+ * POST /api/mail-catcher/mode  {"mode": "off"|"catch"|"log"|"forward", "days": 1-30 (rolling log window), "to": "for forward"}
  */
 class ModeController implements RequestHandlerInterface
 {
@@ -40,8 +40,8 @@ class ModeController implements RequestHandlerInterface
             throw new ValidationException(['mode' => 'Unknown mode.']);
         }
 
-        if ($mode === CaptureMode::LOG && ($days < 1 || $days > CaptureMode::MAX_DAYS)) {
-            throw new ValidationException(['days' => 'Days must be between 1 and '.CaptureMode::MAX_DAYS.'.']);
+        if ($mode === CaptureMode::LOG && ($days < 1 || $days > CaptureMode::MAX_WINDOW)) {
+            throw new ValidationException(['days' => 'The log window must be between 1 and '.CaptureMode::MAX_WINDOW.' days.']);
         }
 
         if ($mode === CaptureMode::FORWARD && ! filter_var($to, FILTER_VALIDATE_EMAIL)) {

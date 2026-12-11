@@ -30,7 +30,8 @@ class MessagesController implements RequestHandlerInterface
 {
     public function __construct(
         protected ConnectionInterface $db,
-        protected CaptureMode $mode
+        protected CaptureMode $mode,
+        protected MessageStore $store
     ) {
     }
 
@@ -71,6 +72,12 @@ class MessagesController implements RequestHandlerInterface
                 'duration_ms' => $row->duration_ms === null ? null : (int) $row->duration_ms,
                 'created_at' => $this->date($row->created_at),
             ]);
+        }
+
+        // Rolling log: drop anything older than the window before listing.
+        $state = $this->mode->current();
+        if ($state['mode'] === CaptureMode::LOG) {
+            $this->store->prune($state['window']);
         }
 
         $rows = $table()

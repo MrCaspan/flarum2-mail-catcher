@@ -65,6 +65,8 @@ class LoggingTransport implements TransportInterface
             return $this->inner->send($message, $envelope);
         }
 
+        $this->safePrune($state['window']);
+
         $start = hrtime(true);
 
         try {
@@ -97,7 +99,7 @@ class LoggingTransport implements TransportInterface
         } catch (\Throwable $e) {
             $this->logger->error('[mail-catcher] Could not read the capture mode: '.$e->getMessage());
 
-            return ['mode' => CaptureMode::OFF, 'until' => null, 'forwardTo' => null];
+            return ['mode' => CaptureMode::OFF, 'window' => null, 'forwardTo' => null];
         }
     }
 
@@ -107,6 +109,15 @@ class LoggingTransport implements TransportInterface
             $this->store->record($message, $envelope, $raw, $delivery + ['transport' => (string) $this->inner]);
         } catch (\Throwable $e) {
             $this->logger->error('[mail-catcher] Could not log an email: '.$e->getMessage());
+        }
+    }
+
+    private function safePrune(int $days): void
+    {
+        try {
+            $this->store->prune($days);
+        } catch (\Throwable $e) {
+            $this->logger->error('[mail-catcher] Could not prune the log: '.$e->getMessage());
         }
     }
 
