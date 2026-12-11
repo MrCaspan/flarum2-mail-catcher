@@ -21,7 +21,6 @@ mrcaspan-flarum2-mail-catcher:
     forward_modal_confirm: Turn on Forward
     log_modal_title: Turn on Log mode?
     log_modal_text: All email will still be delivered to its original address and a copy will be logged here.
-    log_modal_space: "This is a rolling log. Only the last {window, plural, one {# day} other {# days}} are kept (change the window on the Mail Catcher page). Anything older is deleted automatically."
     log_modal_confirm: Turn on Log
     catch_modal_title: Turn on Catch mode?
     catch_modal_text: If you enable this feature, Mail Catcher will intercept all email sent by the system and log it here.

@@ -136,7 +136,7 @@ export default class MailCatcherPage extends ExtensionPage {
     }
 
     if (mode === 'log' && !confirmed) {
-      app.modal.show(LogModeModal, { window: this.mode.window, onconfirm: () => this.setMode('log', true) });
+      app.modal.show(LogModeModal, { onconfirm: () => this.setMode('log', true) });
       return;
     }
 
@@ -265,18 +265,20 @@ export default class MailCatcherPage extends ExtensionPage {
         <p className="helpText MailCatcher-modeHelp">
           {t('help_' + current, { window: this.mode.window, email: this.mode.forwardTo })}
         </p>
-        <div className="MailCatcher-modeRow">
-          <span className="MailCatcher-modeLabel">{t('window_label')}</span>
-          <Select
-            options={windowOptions}
-            value={String(this.mode.window)}
-            disabled={this.savingMode}
-            onchange={(value) => this.setWindow(value)}
-          />
+        <div className="MailCatcher-window">
+          <div className="MailCatcher-modeRow">
+            <span className="MailCatcher-modeLabel">{t('window_label')}</span>
+            <Select
+              options={windowOptions}
+              value={String(this.mode.window)}
+              disabled={this.savingMode}
+              onchange={(value) => this.setWindow(value)}
+            />
+          </div>
+          <p className="helpText MailCatcher-modeHelp">
+            {t('window_help')} <b>{t('window_warning')}</b>
+          </p>
         </div>
-        <p className="helpText MailCatcher-modeHelp">
-          {t('window_help')} <b>{t('window_warning')}</b>
-        </p>
       </div>
     );
   }

@@ -5,8 +5,8 @@ import Button from 'flarum/common/components/Button';
 const t = (key, params) => app.translator.trans('mrcaspan-flarum2-mail-catcher.admin.' + key, params);
 
 /**
- * Explains Log mode before it switches on. The rolling window is the page's global setting.
- * attrs: window, onconfirm()
+ * Explains Log mode before it switches on.
+ * attrs: onconfirm()
  */
 export default class LogModeModal extends FormModal {
   className() {
@@ -21,7 +21,6 @@ export default class LogModeModal extends FormModal {
     return (
       <div className="Modal-body">
         <p>{t('log_modal_text')}</p>
-        <p>{t('log_modal_space', { window: this.attrs.window })}</p>
         <div className="MailCatcher-modalButtons">
           <Button className="Button Button--primary" type="submit" icon="fas fa-paper-plane">
             {t('log_modal_confirm')}
